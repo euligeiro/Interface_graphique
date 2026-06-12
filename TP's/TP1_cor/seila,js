@@ -1,0 +1,41 @@
+function createStairs() {
+
+	var stepMaterialVertical = new THREE.MeshLambertMaterial({ color: 0xA85F35 });
+	var stepMaterialHorizontal = new THREE.MeshLambertMaterial({ color: 0xBC7349 });
+
+	var stepWidth = 500;
+	var stepSize = 200;
+	var stepThickness = 50;
+
+	var verticalStepHeight = stepSize;
+	var horizontalStepDepth = stepSize * 2;
+	var stepHalfThickness = stepThickness / 2;
+
+	var stepVerticalGeo = new THREE.BoxGeometry(stepWidth, verticalStepHeight, stepThickness);
+	var stepHorizontalGeo = new THREE.BoxGeometry(stepWidth, stepThickness, horizontalStepDepth);
+
+	var stairs = new THREE.Group();
+
+	var numberOfSteps = 6;
+
+	for (let i = 0; i < numberOfSteps; i++) {
+
+		// Vertical part
+		let stepVertical = new THREE.Mesh(stepVerticalGeo, stepMaterialVertical);
+		stepVertical.position.x = 0;
+		stepVertical.position.y = verticalStepHeight / 2 + i * verticalStepHeight;
+		stepVertical.position.z = i * horizontalStepDepth;
+		stairs.add(stepVertical);
+
+		// Horizontal part
+		let stepHorizontal = new THREE.Mesh(stepHorizontalGeo, stepMaterialHorizontal);
+		stepHorizontal.position.x = 0;
+		stepHorizontal.position.y =
+			stepThickness / 2 + verticalStepHeight + i * verticalStepHeight;
+		stepHorizontal.position.z =
+			horizontalStepDepth / 2 - stepHalfThickness + i * horizontalStepDepth;
+		stairs.add(stepHorizontal);
+	}
+
+	return stairs;
+}
